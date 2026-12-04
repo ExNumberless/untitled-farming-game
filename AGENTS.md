@@ -10,7 +10,12 @@ A farming/crafting settlement game where the player grows a settlement into a ci
 
 The user makes the design calls. Explain Godot concepts as they come up, and offer options with a recommendation.
 
-Make changes through pull requests instead of committing directly to `main`. Explain what changed, and include captioned screenshots when the change is visible in the game. Screenshots go in `docs/screenshots/`, which Godot ignores.
+Make changes through pull requests instead of committing directly to `main`. Explain what changed, and include captioned screenshots when the change is visible in the game.
+
+In the same pull request, add changes that are visible in the game to the change log in `evolution/`, which Godot ignores:
+
+- Write a dated entry in `evolution/entries/`, with its screenshots in `evolution/images/`.
+- In `evolution/README.md`, link to the new entry at the top of the log, and replace the latest screenshots with the new ones.
 
 ## Commands
 
