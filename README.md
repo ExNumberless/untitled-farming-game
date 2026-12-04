@@ -19,6 +19,10 @@ It's in early development.
 
 Use the hoe to make plots, then plant seeds in them. Crops grow each time you sleep.
 
+## Explore the code
+
+For a guided tour of how the game works, open this repo on GitHub with the [Program Tour](https://github.com/ExNumberless/program-tour) extension for Chrome.
+
 ## License and credit
 
 You can use, change and share this code under the [Apache License 2.0](LICENSE). If you share it or something built from it, you must keep the copyright notices and include the credit in [NOTICE](NOTICE).

@@ -52,6 +52,7 @@ There is no test framework yet.
 - `world/`: main 3D scene, and the script that draws the grid.
 - `player/`: character, camera, and the crosshair, which also uses the selected item.
 - `ui/`: hotbar and day panel.
+- `.tours/`: a guided tour of the code, for [Program Tour](https://github.com/ExNumberless/program-tour) or CodeTour. Godot ignores it. When you edit the tour, check that every step still points at the right lines.
 - `content/`: JSON data files. Only crops so far, curriculum later. Adding a file to `content/crops/` adds its seeds to the hotbar.
 
 `world/world.gd` creates the grid, inventory and calendar and passes them to the nodes that need them. Using a tool turns the targeted point into a grid coordinate. The grid in `core/` updates its data and emits a signal, and `world/` redraws in response.
