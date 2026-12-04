@@ -1,6 +1,6 @@
 # Sleeping and crop growth
 
-December 3, 2026 · [Pull request](https://github.com/ExNumberless/untitled-farming-game/pull/1)
+December 3, 2026 · [Pull request](https://github.com/ExNumberless/untitled-farming-game/pull/2)
 
 You can sleep to start the next day, and wheat grows each night until it's ripe. Time doesn't pass any other way, so you can stop and do the math without being rushed.
 
