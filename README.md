@@ -10,6 +10,14 @@ It's in early development.
 2. In Godot's Project Manager, import this folder's `project.godot`.
 3. Press the play button.
 
+## Controls
+
+- **Move:** WASD or arrow keys
+- **Choose an item:** number keys, or click it
+- **Use it on a tile:** left click
+
+Use the hoe to make plots, then plant seeds in them.
+
 ## License and credit
 
 You can use, change and share this code under the [Apache License 2.0](LICENSE). If you share it or something built from it, you must keep the copyright notices and include the credit in [NOTICE](NOTICE).

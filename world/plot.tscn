@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="soil_material"]
+albedo_color = Color(0.36, 0.23, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="soil"]
+material = SubResource("soil_material")
+size = Vector3(0.92, 0.1, 0.92)
+
+[sub_resource type="SphereMesh" id="seed"]
+radius = 0.14
+height = 0.28
+
+[node name="Plot" type="Node3D"]
+
+[node name="Soil" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("soil")
+
+[node name="Seed" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0, 0.15, 0)
+mesh = SubResource("seed")

@@ -15,10 +15,10 @@ The user makes the design calls. Explain Godot concepts as they come up, and off
 `godot` is not on the PATH. Run these from the project root:
 
 ```bash
-# Run the game (needs a main scene set in project.godot)
+# Run the game
 /Applications/Godot.app/Contents/MacOS/Godot --path .
 
-# Import assets and quit, without opening a window
+# Import assets and quit, without opening a window. Run this after adding a script with a class_name.
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --import
 
 # Check one script for parse errors
@@ -38,19 +38,17 @@ There is no test framework yet.
 - No AI features in the first versions.
 - Third-person camera, angled overhead, with a transparent crosshair when placing things.
 
-## Planned architecture
-
-None of this is built yet.
+## Architecture
 
 - `core/`: game rules such as the farm grid and inventory. Never refers to anything in the 3D scene.
 - `world/`: main 3D scene, and the script that draws the grid.
-- `player/`: character, camera, tool use.
+- `player/`: character, camera, and the crosshair, which also uses the selected item.
 - `ui/`: hotbar.
-- `content/`: data files. Crops first, curriculum later.
+- `content/`: JSON data files. Only crops so far, curriculum later. Adding a file to `content/crops/` adds its seeds to the hotbar.
 
-Using a tool turns the targeted point into a grid coordinate. The grid in `core/` updates its data and emits a signal, and `world/` redraws in response.
+`world/world.gd` creates the grid and inventory and passes them to the nodes that need them. Using a tool turns the targeted point into a grid coordinate. The grid in `core/` updates its data and emits a signal, and `world/` redraws in response.
 
-## First milestone
+## First milestone (built)
 
 A small, simple 3D world. The player has a hoe that creates plots on the grid, one tile per use, and a small inventory carrying seeds (unlimited supply for now). Seeds can be planted and show a static marker. No growth, recipes, or deadlines yet.
 

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/crosshair.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="see_through"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.4)
+
+[sub_resource type="PlaneMesh" id="tile"]
+material = SubResource("see_through")
+size = Vector2(1, 1)
+
+[sub_resource type="PlaneMesh" id="bar_x"]
+material = SubResource("see_through")
+size = Vector2(0.6, 0.08)
+
+[sub_resource type="PlaneMesh" id="bar_z"]
+material = SubResource("see_through")
+size = Vector2(0.08, 0.6)
+
+[node name="Crosshair" type="Node3D"]
+script = ExtResource("1")
+material = SubResource("see_through")
+
+[node name="Tile" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.15, 0)
+cast_shadow = 0
+mesh = SubResource("tile")
+
+[node name="BarX" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.16, 0)
+cast_shadow = 0
+mesh = SubResource("bar_x")
+
+[node name="BarZ" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.17, 0)
+cast_shadow = 0
+mesh = SubResource("bar_z")
