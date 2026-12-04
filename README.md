@@ -15,8 +15,9 @@ It's in early development.
 - **Move:** WASD or arrow keys
 - **Choose an item:** number keys, or click it
 - **Use it on a tile:** left click
+- **Sleep until the next day:** Z, or click Sleep
 
-Use the hoe to make plots, then plant seeds in them.
+Use the hoe to make plots, then plant seeds in them. Crops grow each time you sleep.
 
 ## License and credit
 

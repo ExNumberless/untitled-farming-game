@@ -10,6 +10,13 @@ A farming/crafting settlement game where the player grows a settlement into a ci
 
 The user makes the design calls. Explain Godot concepts as they come up, and offer options with a recommendation.
 
+Make changes through pull requests instead of committing directly to `main`. Explain what changed, and include captioned screenshots when the change is visible in the game.
+
+In the same pull request, add changes that are visible in the game to the change log in `evolution/`, which Godot ignores:
+
+- Write a dated entry in `evolution/entries/`, with its screenshots in `evolution/images/`.
+- In `evolution/README.md`, link to the new entry at the top of the log, and replace the latest screenshots with the new ones.
+
 ## Commands
 
 `godot` is not on the PATH. Run these from the project root:
@@ -35,18 +42,19 @@ There is no test framework yet.
 - Early playable content targets roughly 6th-8th grade math. Younger and older levels come later as content, not a rewrite, so the design has to leave room for the full standards progression.
 - Curriculum and content are data-driven: skills are nodes with prerequisites, problem templates, and a reference to the related standard.
 - Content files are JSON. One loader checks each file and turns it into a typed Godot object, and the rest of the game only sees those objects, so the format can change later.
+- Time only passes when the player sleeps, one day at a time, so players can stop and do the math without being rushed.
 - No AI features in the first versions.
 - Third-person camera, angled overhead, with a transparent crosshair when placing things.
 
 ## Architecture
 
-- `core/`: game rules such as the farm grid and inventory. Never refers to anything in the 3D scene.
+- `core/`: game rules such as the farm grid, inventory and calendar. Never refers to anything in the 3D scene.
 - `world/`: main 3D scene, and the script that draws the grid.
 - `player/`: character, camera, and the crosshair, which also uses the selected item.
-- `ui/`: hotbar.
+- `ui/`: hotbar and day panel.
 - `content/`: JSON data files. Only crops so far, curriculum later. Adding a file to `content/crops/` adds its seeds to the hotbar.
 
-`world/world.gd` creates the grid and inventory and passes them to the nodes that need them. Using a tool turns the targeted point into a grid coordinate. The grid in `core/` updates its data and emits a signal, and `world/` redraws in response.
+`world/world.gd` creates the grid, inventory and calendar and passes them to the nodes that need them. Using a tool turns the targeted point into a grid coordinate. The grid in `core/` updates its data and emits a signal, and `world/` redraws in response.
 
 ## First milestone (built)
 

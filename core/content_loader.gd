@@ -41,9 +41,15 @@ static func parse_crop(text: String, path: String) -> CropData:
 	if not Color.html_is_valid(data["color"]):
 		push_error("%s: \"color\" must look like \"#e8c15a\"" % path)
 		return null
+	var growth_days: Variant = data.get("growth_days")
+	# JSON has only one number type, so even whole numbers load as floats.
+	if not growth_days is float or growth_days < 1 or growth_days != floorf(growth_days):
+		push_error("%s: \"growth_days\" must be a whole number, 1 or more" % path)
+		return null
 
 	var crop := CropData.new()
 	crop.id = data["id"]
 	crop.name = data["name"]
 	crop.color = Color.html(data["color"])
+	crop.growth_days = int(growth_days)
 	return crop

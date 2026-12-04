@@ -1,5 +1,6 @@
 {
   "id": "wheat",
   "name": "Wheat",
-  "color": "#e8c15a"
+  "color": "#e8c15a",
+  "growth_days": 4
 }

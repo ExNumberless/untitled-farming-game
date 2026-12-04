@@ -3,6 +3,7 @@ extends Node3D
 ## Draws the farm grid. It only displays the data and never changes it.
 
 const PLOT_SCENE := preload("res://world/plot.tscn")
+const GROWING_COLOR := Color(0.3, 0.6, 0.2)
 
 var _grid: FarmGrid
 var _crops: Dictionary[StringName, CropData]
@@ -32,9 +33,22 @@ func _on_cell_changed(cell: Vector2i) -> void:
 		_plot_nodes[cell] = new_plot
 
 	var crop_id := _grid.get_crop(cell)
-	var seed_marker: MeshInstance3D = _plot_nodes[cell].get_node("Seed")
-	seed_marker.visible = crop_id != FarmGrid.NO_CROP
-	if seed_marker.visible:
-		var seed_material := StandardMaterial3D.new()
-		seed_material.albedo_color = _crops[crop_id].color
-		seed_marker.material_override = seed_material
+	if crop_id != FarmGrid.NO_CROP:
+		_show_crop(_plot_nodes[cell], _crops[crop_id], _grid.get_age(cell))
+
+
+## Shows a seed on the first day, then green stalks that get taller, then the ripe crop.
+func _show_crop(plot: Node3D, crop: CropData, age: int) -> void:
+	var is_ripe := age >= crop.growth_days
+	var material := StandardMaterial3D.new()
+	material.albedo_color = crop.color if age == 0 or is_ripe else GROWING_COLOR
+
+	var seed_marker: MeshInstance3D = plot.get_node("Seed")
+	seed_marker.visible = age == 0
+	seed_marker.material_override = material
+
+	var stalks: Node3D = plot.get_node("Stalks")
+	stalks.visible = age > 0
+	stalks.scale.y = clampf(float(age) / crop.growth_days, 0.01, 1.0)
+	for stalk: MeshInstance3D in stalks.get_children():
+		stalk.material_override = material
