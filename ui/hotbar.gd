@@ -8,7 +8,9 @@ func setup(inventory: Inventory, crops: Dictionary[StringName, CropData]) -> voi
 	_inventory = inventory
 	for i in inventory.slots.size():
 		var item := inventory.slots[i]
-		var label := "Hoe" if item == Inventory.HOE else crops[item].name + " seeds"
+		var label := "Hoe"
+		if item != Inventory.HOE:
+			label = "%s seeds (%d days)" % [crops[item].name, crops[item].growth_days]
 		var button := Button.new()
 		button.text = "%d  %s" % [i + 1, label]
 		button.toggle_mode = true

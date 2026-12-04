@@ -5,3 +5,6 @@ extends RefCounted
 var id: StringName
 var name: String
 var color: Color
+
+## How many nights it takes to go from planted to ripe.
+var growth_days: int

@@ -11,6 +11,11 @@ size = Vector3(0.92, 0.1, 0.92)
 radius = 0.14
 height = 0.28
 
+[sub_resource type="CylinderMesh" id="stalk"]
+top_radius = 0.07
+bottom_radius = 0.03
+height = 0.8
+
 [node name="Plot" type="Node3D"]
 
 [node name="Soil" type="MeshInstance3D" parent="."]
@@ -21,3 +26,27 @@ mesh = SubResource("soil")
 visible = false
 position = Vector3(0, 0.15, 0)
 mesh = SubResource("seed")
+
+[node name="Stalks" type="Node3D" parent="."]
+visible = false
+position = Vector3(0, 0.1, 0)
+
+[node name="Stalk1" type="MeshInstance3D" parent="Stalks"]
+position = Vector3(-0.25, 0.4, -0.25)
+mesh = SubResource("stalk")
+
+[node name="Stalk2" type="MeshInstance3D" parent="Stalks"]
+position = Vector3(0.25, 0.4, -0.25)
+mesh = SubResource("stalk")
+
+[node name="Stalk3" type="MeshInstance3D" parent="Stalks"]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("stalk")
+
+[node name="Stalk4" type="MeshInstance3D" parent="Stalks"]
+position = Vector3(-0.25, 0.4, 0.25)
+mesh = SubResource("stalk")
+
+[node name="Stalk5" type="MeshInstance3D" parent="Stalks"]
+position = Vector3(0.25, 0.4, 0.25)
+mesh = SubResource("stalk")
